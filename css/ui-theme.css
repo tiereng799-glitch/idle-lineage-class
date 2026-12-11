@@ -917,7 +917,7 @@ html body .lmui-tool[data-tool="items"]::before { background-image: url("data:im
 html body .lmui-tool[data-tool="automation"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4cc'/%3E%3Cstop offset='.45' stop-color='%23ebc46e'/%3E%3Cstop offset='1' stop-color='%2393672a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' stroke='%231a1206' stroke-width='.9' stroke-linejoin='round' fill-rule='evenodd' d='M19.26,9.75 L22.15,10.26 L22.15,13.74 L19.26,14.25 L18.72,15.55 L20.41,17.95 L17.95,20.41 L15.55,18.72 L14.25,19.26 L13.74,22.15 L10.26,22.15 L9.75,19.26 L8.45,18.72 L6.05,20.41 L3.59,17.95 L5.28,15.55 L4.74,14.25 L1.85,13.74 L1.85,10.26 L4.74,9.75 L5.28,8.45 L3.59,6.05 L6.05,3.59 L8.45,5.28 L9.75,4.74 L10.26,1.85 L13.74,1.85 L14.25,4.74 L15.55,5.28 L17.95,3.59 L20.41,6.05 L18.72,8.45Z M15.2 12a3.2 3.2 0 1 0-6.4 0a3.2 3.2 0 1 0 6.4 0Z'/%3E%3C/svg%3E"); }
 
 /* ── ⑥ 精簡左上與底部（2026-12-11 玩家圈掉的）：拿掉頭像、防禦／魔防、金幣、右上功能鈕、聊天輸入列 ──
-   左上只留名字＋血魔條；金幣改在背包視窗標題列左邊顯示（#lmui-wgold，afk-lmui syncWinHead 建、tick 更新）。
+   左上只留名字＋血魔條；金幣改成背包第一格（#lmui-baggold，afk-lmui fillEmpty 建、tick 更新，只是顯示）。
    聊天輸入列藏起來後，快捷列下面那排空出來 → 精簡版面的下方堆疊少一排（--lmui-stack 94→58、兩排快捷列 134→98）。 */
 html body #lmui-face, html body #lmui-stats .row:nth-child(2), html body #lmui-gold { display: none !important; }
 html body #lmui-vit > #my-mail-btn, html body #lmui-hud #my-fn-menu { display: none !important; }
@@ -928,8 +928,5 @@ html body #lmui-mapname { right: 10px; }
 html body.lmui-battle #battle-view #status-icon-bar { top: 84px !important; }
 html body.lmui-compact { --lmui-stack: 58px; --lmui-mtop: calc(100dvh - var(--m-nav-h, 0px) - 58px - var(--lmui-btns)); }
 html body.lmui-compact.lmui-hot2 { --lmui-stack: 98px; --lmui-mtop: calc(100dvh - var(--m-nav-h, 0px) - 98px - var(--lmui-btns)); }
-#lmui-wgold { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); display: none; align-items: center; gap: 4px; font-size: 14px; color: #ffd45e; font-weight: 700; text-shadow: 0 1px 2px #000; }
-#lmui-wgold i { font-style: normal; font-variant-numeric: tabular-nums; }
-html body.lmui-bag #lmui-wgold { display: flex; }
 /* AUTO 旁邊彈出的「掛機紀錄」也拿掉（玩家要求） */
 html body #lmui-autopop { display: none !important; }
