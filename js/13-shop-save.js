@@ -941,10 +941,10 @@ function renderLoadSelect(){
         const locked = !empty && sum.removed;
         const title = sum ? `${sum.name || '未命名'} ${sum.cls} Lv.${sum.lv}` : '建立角色';
         html += `<button type="button" onclick="loadPickSlot(${n})" data-slot="${n}" data-key="${key}" class="load-slot-card ${selected ? 'selected' : ''} ${empty ? 'empty' : 'filled'} ${locked ? 'locked' : ''}" title="${loadEsc(title)}">`
-            // 空格：底圖拱門已畫好 New Character，只補提示字；有角色：立繪＋名牌(名牌蓋在 New Character 那行字上)；
+            // 空格：鐵框裡一個 ＋ 徽記＋「建立角色」；有角色：立繪＋底部名牌；
             // 已移除職業的舊角色：只有名牌、標示停用(可選取，只能刪除)
             + (empty
-                ? `<span class="load-slot-hint">(點擊建立角色)</span>`
+                ? `<span class="load-slot-hint"><i aria-hidden="true"></i>建立角色</span>`
                 : locked
                 ? `<span class="load-slot-label"><strong>${loadEsc(sum.name || '未命名')}</strong>此職業已停用</span>`
                 : `<img src="${loadFrameSrc(key, frame)}" alt="${loadEsc(title)}" draggable="false">`

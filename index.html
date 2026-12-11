@@ -14,8 +14,9 @@
     <title>放置天堂 - 日出之國</title>
     <link rel="icon" type="image/png" href="assets/favicon.png">   <!-- 🖼️ 瀏覽器分頁圖示(favicon)：把你的圖放到 assets/favicon.png 即生效；可改 href 路徑或副檔名(.ico/.svg) -->
 
-    <link rel="stylesheet" href="css/style.css?v=53020e6f01.8.6-npc-private-chat">
+    <link rel="stylesheet" href="css/style.css?v=3fbdcdaf3a.8.6-npc-private-chat">
     <link rel="stylesheet" href="css/floating-ui.css?v=f9232e9e67.5.100-audit-tail">
+    <link rel="stylesheet" href="css/ui-theme.css?v=b22bd1e4cb">
     <link rel="stylesheet" href="css/tailwind-built.css?v=c0926cfba4"><!-- 🔧 預編譯 Tailwind（取代執行期 JIT tailwind.js）：只含實際用到的 class，省 407KB runtime + 移除持續掃描 DOM 的成本。置於 style.css 之後以保留原 cascade（utility 平手時勝過自訂 class，與舊 JIT 注入順序一致） -->
 </head>
 <body class="h-screen w-screen overflow-hidden">
@@ -23,8 +24,7 @@
     <!-- 🖥️ v2.5.8 流動式版面：#app-stage 由 CSS position:fixed;inset:0 填滿整個視窗，內層三欄 flex 隨視窗大小自然撐開（無固定 1920×1080、無 transform 縮放、無 letterbox）。VFX/提示/游標光點掛在 body（舞台外）→ getBoundingClientRect 取真實視窗座標、天生相容。 -->
     <div id="app-stage">
 
-    <!-- 登入首頁：login.webp 直式底圖（帳密框/登錄鈕都畫在圖上）。首頁只留「開始遊戲」＝圖上的登錄鈕；
-         帳密框只是圖案，上面蓋一行提示字。外掛往 #main-menu 塞的入口一律由 css/style.css 藏起來。 -->
+    <!-- 登入、選擇角色、建立角色三個畫面的外框（版面與樣式在 css/ui-theme.css）。外掛往 #main-menu 塞的入口一律藏起來。 -->
     <div id="creation-screen">
       <!-- ⏳ 開遊戲的載入進度條：前 80% = 下面這段 inline script 數「程式檔載完幾個」，後 20% = js/13 bootPreload 等圖片，載完收掉
            (CSS 另有 60 秒自動消失的保底)。data-scripts / data-script-kb 是本頁 <script src> 的數量與總大小，由 scripts/stamp-code-versions.mjs 自動對齊。
@@ -61,49 +61,69 @@
           } catch(e){}
         })();
       </script>
+      <!-- 登入首頁（2026-12 鐵框鎏金改版）：背景整片用 CSS／內嵌向量畫（#ig-scene，選角色、建立角色共用），
+           上面一個置中的直欄：徽章＋logo → 公告卷（測試指令）→ 鐵框登入面板。樣式全在 css/ui-theme.css。
+           外掛往 #main-menu／舞台塞的入口（查詢、小百科、設定、公告…）一律由 css/ui-theme.css 藏起來。 -->
+      <div id="ig-scene" aria-hidden="true">
+        <div class="ig-sky"></div>
+        <div class="ig-moon"></div>
+        <svg class="ig-land" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice">
+          <path class="far" d="M0 196 L34 168 L66 182 L104 140 L138 170 L176 150 L214 178 L250 146 L292 176 L330 154 L368 180 L400 160 V300 H0Z"/>
+          <path class="mid" d="M0 236 C40 214 84 226 118 214 C150 204 168 212 190 206 L190 186 L186 186 L186 176 L190 176 L190 170 L194 164 L198 170 L198 176 L204 176 L204 160 L208 152 L212 160 L212 176 L222 176 L222 136 L216 136 L228 112 L240 136 L234 136 L234 176 L244 176 L244 160 L248 152 L252 160 L252 176 L258 176 L258 170 L262 164 L266 170 L266 176 L270 176 L270 186 L266 186 L266 206 C300 212 330 220 360 214 C380 210 392 214 400 212 V300 H0Z"/>
+          <g class="win"><rect x="226" y="142" width="4" height="7" rx="2"/><rect x="207" y="166" width="3" height="5" rx="1.5"/><rect x="247" y="166" width="3" height="5" rx="1.5"/><rect x="226" y="184" width="4" height="6" rx="2"/></g>
+          <path class="near" d="M0 262 C50 244 104 266 160 254 C214 242 268 266 322 252 C356 244 382 250 400 246 V300 H0Z"/>
+        </svg>
+        <div class="ig-fog"></div>
+        <div class="ig-embers"><i style="--x:8%;--d:0s;--t:9s"></i><i style="--x:17%;--d:3.2s;--t:11s"></i><i style="--x:26%;--d:6.1s;--t:8s"></i><i style="--x:35%;--d:1.4s;--t:12s"></i><i style="--x:44%;--d:4.7s;--t:10s"></i><i style="--x:53%;--d:7.5s;--t:9s"></i><i style="--x:62%;--d:2.3s;--t:11s"></i><i style="--x:71%;--d:5.6s;--t:8.5s"></i><i style="--x:80%;--d:0.8s;--t:12s"></i><i style="--x:89%;--d:3.9s;--t:10s"></i><i style="--x:95%;--d:6.8s;--t:9.5s"></i><i style="--x:4%;--d:8.2s;--t:11s"></i></div>
+      </div>
       <div id="login-art-stage">
-        <img id="login-bg-image" src="public/assets/login/login.webp" alt="" draggable="false">
-        <input class="login-field-hint login-field-account" id="login-account" type="text" placeholder="帳號" aria-label="帳號" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="40">
-        <input class="login-field-hint login-field-password" id="login-password" type="password" placeholder="密碼" aria-label="密碼" autocomplete="current-password" maxlength="40">
-        <label class="login-remember"><input type="checkbox" id="login-remember-cb"><span>記住帳號</span></label>
-        <button type="button" class="login-register" id="login-register-btn">註冊帳號</button>
-        <div class="login-msg" id="login-msg" aria-live="polite"></div>
-        <div class="login-deco" aria-hidden="true">
-          <div class="login-logo"><span class="ll-sub">不知道叫什麼的</span><span class="ll-main" data-t="天堂">天堂</span></div>
-          <div class="login-sword-fx"></div>
-          <i class="login-gem"></i><i class="login-glint lg1"></i><i class="login-glint lg2"></i>
-        </div>
-        <div class="login-scroll-note"><b>測試指令</b><span>在聊天框輸入</span><code>.道具名稱 數量</code><span>道具就會寄到信箱</span><small>例：.對武器施法的卷軸 5<br>.金幣 100000</small></div>
-
-        <div class="login-slash" aria-hidden="true">
-          <img class="ls-patch" src="public/assets/login/login-nosword.webp" alt="" draggable="false">
-          <div class="ls-dim"></div>
-          <img class="ls-sword" src="public/assets/login/login-sword.webp" alt="" draggable="false">
-          <div class="ls-hole"></div>
-          <div class="ls-half ls-a"><img src="public/assets/login/login.webp" alt="" draggable="false"></div>
-          <div class="ls-half ls-b"><img src="public/assets/login/login.webp" alt="" draggable="false"></div>
-          <div class="ls-trail"></div>
-          <div class="ls-cut"></div>
-          <div class="ls-flash"></div>
-        </div>
-        <div id="main-menu">
-            <button onclick="openLoadSelect()" id="btn-start-menu" type="button" aria-label="開始遊戲"></button>
+        <div class="lg-wrap">
+          <header class="login-deco" aria-hidden="true">
+            <svg class="lg-crest" viewBox="0 0 140 120">
+              <defs>
+                <linearGradient id="igGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset=".45" stop-color="#e3b75e"/><stop offset=".56" stop-color="#94692a"/><stop offset="1" stop-color="#f2d283"/></linearGradient>
+                <radialGradient id="igRuby" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffb4a4"/><stop offset=".4" stop-color="#e0262a"/><stop offset="1" stop-color="#4a0508"/></radialGradient>
+              </defs>
+              <path class="wing" d="M50 40 C34 26 14 24 2 30 C14 34 20 40 22 46 C12 46 6 50 2 56 C14 54 22 56 26 60 C18 64 14 70 12 76 C24 70 34 68 44 70Z"/>
+              <path class="wing" d="M90 40 C106 26 126 24 138 30 C126 34 120 40 118 46 C128 46 134 50 138 56 C126 54 118 56 114 60 C122 64 126 70 128 76 C116 70 106 68 96 70Z"/>
+              <path class="blade" d="M30 104 L104 14 L110 18 L38 110Z"/>
+              <path class="blade" d="M110 104 L36 14 L30 18 L102 110Z"/>
+              <path class="shield" d="M70 20 L100 30 V58 C100 80 88 94 70 104 C52 94 40 80 40 58 V30Z"/>
+              <path class="shield-in" d="M70 30 L91 37 V58 C91 74 83 85 70 93 C57 85 49 74 49 58 V37Z"/>
+              <path class="gem" d="M70 46 L80 60 L70 76 L60 60Z"/>
+            </svg>
+            <div class="login-logo"><span class="ll-sub">不知道叫什麼的</span><span class="ll-main" data-t="天堂">天堂</span></div>
+          </header>
+          <div class="login-scroll-note ig-frame"><b>測試指令</b><span>在聊天框輸入</span><code>.道具名稱 數量</code><span>道具就會寄到信箱</span><small>例：.對武器施法的卷軸 5<br>.金幣 100000</small></div>
+          <div class="lg-panel ig-frame">
+            <label class="lg-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z"/></svg><input class="login-field-hint login-field-account" id="login-account" type="text" placeholder="帳號" aria-label="帳號" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="40"></label>
+            <label class="lg-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h1.5v11h-13V10zm2.2 0h5.6V7.5a2.8 2.8 0 0 0-5.6 0z"/></svg><input class="login-field-hint login-field-password" id="login-password" type="password" placeholder="密碼" aria-label="密碼" autocomplete="current-password" maxlength="40"></label>
+            <div id="main-menu">
+                <button onclick="openLoadSelect()" id="btn-start-menu" class="ig-btn-gold" type="button">開始遊戲</button>
+            </div>
+            <div class="lg-row">
+              <label class="login-remember"><input type="checkbox" id="login-remember-cb"><span>記住帳號</span></label>
+              <button type="button" class="login-register" id="login-register-btn">註冊帳號</button>
+            </div>
+            <div class="login-msg" id="login-msg" aria-live="polite"></div>
+          </div>
         </div>
       </div>
 
         <!-- 🗑️ v3.5.83 移除舊的兩段式 #slot-select-panel：唯一入口早已改為 openLoadSelect() 的 #load-select-panel -->
 
-        <!-- 選擇角色：一個帳號只能 3 隻角色(存檔 1~3)。卡片由 js/13 renderLoadSelect 畫；點有角色＝進遊戲、點空格＝創角 -->
+        <!-- 選擇角色：一個帳號只能 3 隻角色(存檔 1~3)。卡片由 js/13 renderLoadSelect 畫；點有角色＝選取、點空格＝創角。
+             背景透出 #ig-scene；三張鐵框卡片一排，下面是選取中角色的素質面板（樣式在 css/ui-theme.css） -->
         <div id="load-select-panel" class="hidden" aria-label="選擇角色">
           <div id="load-art-stage">
-            <!-- select.webp 直式全畫面圖，畫了 3 個拱門(拱門裡已畫好 New Character)；3 張卡片各自疊在一個拱門開口上 -->
             <div id="load-select-frame">
-              <img id="load-select-bg" src="public/assets/login/select.webp" alt="" draggable="false">
-              <button onclick="loadBackToMenu()" id="load-back-button" type="button" aria-label="返回登入"><img src="public/assets/create/btn-back.png" alt="返回" draggable="false"></button>
-              <h2 id="load-select-title">選擇角色</h2>
+              <header class="ig-topbar">
+                <button onclick="loadBackToMenu()" id="load-back-button" class="ig-btn ig-btn-sm" type="button">返回</button>
+                <h2 id="load-select-title" class="ig-heading">選擇角色</h2>
+              </header>
               <div id="load-slot-grid" aria-label="角色"></div>
               <!-- 選取中的角色：素質＋進入遊戲／刪除角色（拱門下方地板區） -->
-              <section id="load-info-panel" class="hidden" aria-live="polite">
+              <section id="load-info-panel" class="hidden ig-frame" aria-live="polite">
                 <div id="load-info-head"><strong id="load-info-name"></strong><span id="load-info-sub"></span></div>
                 <div id="load-info-vitals">
                   <span>HP <b id="load-info-hp"></b></span><span>MP <b id="load-info-mp"></b></span><span>AC <b id="load-info-ac"></b></span>
@@ -121,11 +141,11 @@
           </div>
         </div>
 
-        <!-- 建立角色：照 public/assets/create/ 的範本部件排版(標題/圖示/按鈕是從範本裁下來的圖)。
-             #creation-stage 照範本比例 1018×1544 縮放，裡面全用百分比定位。 -->
+        <!-- 建立角色：鐵框面板，上方立繪＋左右職業／性別，下方名字與能力配點（樣式在 css/ui-theme.css）。
+             職業圖示沿用 public/assets/create/ 裁下來的圖。 -->
         <div id="creation-panel" class="hidden" aria-label="建立角色">
           <div id="creation-stage">
-            <img id="creation-title" src="public/assets/create/title.png" alt="建立角色" draggable="false">
+            <h2 id="creation-title" class="ig-heading">建立角色</h2>
 
             <div id="creation-avatar-stage" aria-hidden="true">
                 <img id="class-preview-img" src="assets/start/prince/714.png" alt="" draggable="false">
@@ -158,8 +178,8 @@
             </div>
             <div id="creation-pts-row">剩餘點數 <span id="creation-pts"></span></div>
 
-            <button onclick="backToMenu()" id="creation-back-button" type="button"><img src="public/assets/create/btn-back.png" alt="返回" draggable="false"></button>
-            <button onclick="startGame()" id="btn-start" class="creation-start-button" type="button" disabled><img src="public/assets/create/btn-create.png" alt="建立角色" draggable="false"></button>
+            <button onclick="backToMenu()" id="creation-back-button" class="ig-btn" type="button">返回</button>
+            <button onclick="startGame()" id="btn-start" class="creation-start-button ig-btn-gold" type="button" disabled>建立角色</button>
           </div>
         </div>
     </div>
@@ -559,7 +579,7 @@
     <script src="js/00-data.js?v=c1c5377dfb.8.34-merc-trial-class-loot"></script>
     <!-- 試算表的修改(Google 試算表 → GitHub「更新遊戲」產生 00y;00z 把它套進 DB 與首頁) -->
     <script src="js/00y-my-tweaks-data.js?v=5f313547b4"></script>
-    <script src="js/00z-my-tweaks.js?v=9243091e60"></script>
+    <script src="js/00z-my-tweaks.js?v=0b48b35b51"></script>
 <script src="js/01-drops-config.js?v=ec2da43ec2.8.26-flywing-relics"></script>
     <script src="js/01z-my-tweaks-drops.js?v=305132abe5"></script>
 <script src="js/02-stats-recompute.js?v=07eecf39ec.8.26-flywing-relics"></script>
@@ -570,10 +590,10 @@
     <script src="js/07-skills-cast.js?v=8903ce9b01.8.26-flywing-relics"></script>
 <script src="js/08-items-equip.js?v=c2e3b714da.8.16-wis-regen-interval"></script>
 <script src="js/09-vfx-render.js?v=c50c5fb1ea.8.32-merc-vfx-origin"></script>
-    <script src="js/10-ui-tabs.js?v=4e502a14a7.8.14-merc-guild"></script>
+    <script src="js/10-ui-tabs.js?v=a5f9344b1f.8.14-merc-guild"></script>
 <script src="js/11-world-map.js?v=f57d729e5c.8.17-item-stack-source"></script>
 <script src="js/12-npc-quests.js?v=28348085c4.8.34-merc-trial-class-loot"></script>
-<script src="js/13-shop-save.js?v=91a435292d.8.18-desktop-save-isolation"></script>
+<script src="js/13-shop-save.js?v=cc2b90381a.8.18-desktop-save-isolation"></script>
 <script src="js/14-craft-pandora.js?v=b1c21a54cc.8.17-item-stack-source"></script>
 <script src="js/15-cards.js?v=9f3f5ca582.7.66"></script>
 <script src="js/16-equip-book.js?v=d98f7f80ad.8.15-legacy-import-smooth"></script>
@@ -691,7 +711,7 @@
     <!-- 手機戰鬥框下方的主動技能列：排在 afk-battlebuffs 之後 → 插入時看得到 #m-battle-buffs，才排得到它上面（那支關掉就直接接戰鬥框） -->
     <script src="afk-skillbar.js?v=496ea95617"></script>
     <!-- afk-lmui：天堂M風格介面（afk-mobile 子選項）——戰鬥滿版＋浮動 HUD／技能列／聊天框、導覽列圖示化；排在 afk-skillbar 之後 -->
-    <script src="afk-lmui.js?v=efd4740050"></script>
+    <script src="afk-lmui.js?v=5f1ae2c244"></script>
     <script src="afk-toast.js?v=630211acf0"></script>
     <!-- 點視窗外空白處＝關閉最上面那個視窗（走視窗自己的關閉路徑） -->
     <script src="afk-tapclose.js?v=ee4a380580"></script>

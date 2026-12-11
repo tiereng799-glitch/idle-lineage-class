@@ -1,0 +1,935 @@
+/* ============================================================
+   css/ui-theme.css — 🛡️ 鐵框鎏金介面（2026-12 改版）
+   風格：深色鍛鐵底＋金邊雙框、四角金色折角、金色字與數字（參考手機 MMORPG 那種華麗感，圖形全部用 CSS／內嵌向量自己畫）。
+   這支管三塊：
+     ① 共用零件：.ig-frame（鐵框面板）、.ig-heading（金字標題）、.ig-btn（鐵按鈕）、.ig-btn-gold（金按鈕）
+     ② 登入、選擇角色、建立角色三個畫面的版面（取代原本疊在 login.webp / select.webp / 範本圖上的百分比座標）
+     ③ 遊戲主畫面（afk-lmui 天堂M介面）的配色與外框：只換外觀，不動位置與尺寸（尺寸／位置有別的東西在量）
+   只改外觀：所有 id 與按鈕的 onclick 照舊，遊戲邏輯與存檔不受影響。
+   ============================================================ */
+
+:root {
+    --ig-gold-hi: #fff1c4;
+    --ig-gold: #e2b65c;
+    --ig-gold-mid: #b8893a;
+    --ig-gold-lo: #7a5420;
+    --ig-gold-line: #9c7535;
+    --ig-iron-hi: #2a2d35;
+    --ig-iron: #17191e;
+    --ig-iron-lo: #0b0c0f;
+    --ig-text: #eadfc4;
+    --ig-text-dim: #a89c82;
+    --ig-gold-grad: linear-gradient(180deg, #fff3c8 0%, #f0cf7e 30%, #c0913f 52%, #8c6224 60%, #e7c372 100%);
+}
+
+/* ── ① 共用零件 ───────────────────────────────────────────── */
+
+/* 鐵框面板：外圈黑線 → 暗銅 → 金線三層框，裡面是鍛鐵漸層；四角金色折角＋上緣中間一顆菱形寶石 */
+.ig-frame {
+    position: relative;
+    box-sizing: border-box;
+    border: 1px solid #5e4720;
+    border-radius: 3px;
+    background:
+        radial-gradient(ellipse 120% 60% at 50% 0%, rgba(255, 214, 140, .07), transparent 70%),
+        linear-gradient(180deg, rgba(34, 37, 44, .96), rgba(14, 15, 19, .97) 60%, rgba(10, 10, 13, .98));
+    box-shadow:
+        0 0 0 1px #000,
+        0 0 0 3px #2a1f10,
+        0 0 0 4px var(--ig-gold-line),
+        0 0 0 5px #000,
+        0 12px 32px rgba(0, 0, 0, .75),
+        inset 0 1px 0 rgba(255, 228, 160, .2),
+        inset 0 0 26px rgba(0, 0, 0, .65);
+}
+.ig-frame::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--ig-gold), var(--ig-gold)) left top / 16px 2px no-repeat,
+        linear-gradient(var(--ig-gold), var(--ig-gold)) left top / 2px 16px no-repeat,
+        linear-gradient(var(--ig-gold), var(--ig-gold)) right top / 16px 2px no-repeat,
+        linear-gradient(var(--ig-gold), var(--ig-gold)) right top / 2px 16px no-repeat,
+        linear-gradient(var(--ig-gold), var(--ig-gold)) left bottom / 16px 2px no-repeat,
+        linear-gradient(var(--ig-gold), var(--ig-gold)) left bottom / 2px 16px no-repeat,
+        linear-gradient(var(--ig-gold), var(--ig-gold)) right bottom / 16px 2px no-repeat,
+        linear-gradient(var(--ig-gold), var(--ig-gold)) right bottom / 2px 16px no-repeat;
+}
+.ig-frame::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -7px;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    transform: rotate(45deg);
+    pointer-events: none;
+    background: linear-gradient(135deg, #ffe7a8, #b8893a 55%, #6a4614);
+    box-shadow: 0 0 0 1px #000, 0 0 6px rgba(255, 200, 110, .6);
+}
+
+/* 金字標題：漸層金字＋兩側漸隱金線 */
+.ig-heading {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-family: "Noto Serif TC", "Songti TC", "PMingLiU", "MingLiU", serif;
+    font-weight: 900;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: .3em;
+    padding-left: .3em;
+    color: #f0cf7e;
+    text-shadow: 0 2px 3px #000, 0 0 12px rgba(0, 0, 0, .9), 0 0 14px rgba(240, 200, 110, .35);
+    white-space: nowrap;
+    pointer-events: none;
+}
+.ig-heading::before, .ig-heading::after {
+    content: "";
+    flex: 0 1 56px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--ig-gold) 70%, #fff1c4);
+    box-shadow: 0 0 6px rgba(226, 182, 92, .5);
+}
+.ig-heading::after { background: linear-gradient(270deg, transparent, var(--ig-gold) 70%, #fff1c4); }
+
+/* 鐵按鈕：深色金屬面＋金邊、金字 */
+.ig-btn {
+    box-sizing: border-box;
+    height: 46px;
+    padding: 0 18px;
+    border: 1px solid var(--ig-gold-line);
+    border-radius: 3px;
+    background: linear-gradient(180deg, #3a3d46 0%, #23252c 45%, #15161a 55%, #1d1f25 100%);
+    box-shadow: 0 0 0 1px #000, inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -2px 6px rgba(0, 0, 0, .6), 0 3px 8px rgba(0, 0, 0, .6);
+    color: #f0dca6;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .25em;
+    text-shadow: 0 1px 2px #000;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.ig-btn:hover { filter: brightness(1.15); }
+.ig-btn:active { filter: brightness(.9); transform: translateY(1px); }
+.ig-btn:focus-visible, .ig-btn-gold:focus-visible { outline: 2px solid #ffe3a0; outline-offset: 3px; }
+.ig-btn-sm { height: 34px; padding: 0 12px; font-size: 14px; letter-spacing: .15em; }
+
+/* 金按鈕：鎏金面（上亮下深、中間一道折光），深褐色字 */
+.ig-btn-gold {
+    box-sizing: border-box;
+    height: 52px;
+    padding: 0 18px;
+    border: 1px solid #3a2608;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #fff0b8 0%, #f2cf78 22%, #cf9f45 48%, #a0732a 52%, #c4933f 78%, #e9c46e 100%);
+    box-shadow: 0 0 0 1px #f5d68c, 0 0 0 2px #000, inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -3px 6px rgba(90, 55, 10, .55), 0 4px 14px rgba(0, 0, 0, .7), 0 0 18px rgba(240, 190, 90, .25);
+    color: #2a1806;
+    font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: .45em;
+    text-indent: .45em;
+    text-shadow: 0 1px 0 rgba(255, 240, 200, .7);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.ig-btn-gold:hover:not(:disabled) { filter: brightness(1.08); }
+.ig-btn-gold:active:not(:disabled) { filter: brightness(.92); transform: translateY(1px); }
+.ig-btn-gold:disabled { cursor: not-allowed; filter: grayscale(.85) brightness(.6); }
+
+/* ── ② 背景場景：夜空、月光、遠山與城堡剪影、霧、往上飄的火星（登入、選角色、建立角色共用） ── */
+#ig-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #05060a; }
+#ig-scene > * { position: absolute; }
+#ig-scene .ig-sky {
+    inset: 0;
+    background:
+        radial-gradient(ellipse 70% 40% at 72% 16%, rgba(120, 140, 190, .22), transparent 70%),
+        radial-gradient(ellipse 90% 50% at 30% 75%, rgba(150, 60, 20, .16), transparent 70%),
+        linear-gradient(180deg, #0a0f1f 0%, #10121d 38%, #171013 70%, #070506 100%);
+}
+#ig-scene .ig-moon {
+    right: 6%;
+    top: 4%;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 36%, #fffaf0 0%, #e9e2cf 45%, #b9b29d 100%);
+    box-shadow: 0 0 30px 8px rgba(220, 225, 255, .28), 0 0 90px 30px rgba(140, 160, 220, .14);
+    opacity: .85;
+}
+#ig-scene .ig-land { left: 0; right: 0; bottom: 0; width: 100%; height: 58%; }
+#ig-scene .ig-land .far { fill: #141826; }
+#ig-scene .ig-land .mid { fill: #0a0b12; }
+#ig-scene .ig-land .near { fill: #030305; }
+#ig-scene .ig-land .win rect { fill: #f2b04a; opacity: .85; }
+#ig-scene .ig-fog {
+    left: 0; right: 0; bottom: 0; height: 40%;
+    background: linear-gradient(180deg, transparent, rgba(40, 30, 28, .35) 45%, rgba(0, 0, 0, .85));
+}
+#ig-scene .ig-embers { inset: 0; }
+#ig-scene .ig-embers i {
+    position: absolute;
+    left: var(--x);
+    bottom: -12px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ffcf7a;
+    box-shadow: 0 0 6px 2px rgba(255, 140, 40, .75);
+    opacity: 0;
+    animation: igEmber var(--t) linear var(--d) infinite;
+    will-change: transform, opacity;
+}
+@keyframes igEmber {
+    0% { transform: translate(0, 0) scale(1); opacity: 0; }
+    10% { opacity: .95; }
+    50% { transform: translate(18px, -45vh) scale(.8); opacity: .7; }
+    100% { transform: translate(-10px, -95vh) scale(.3); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #ig-scene .ig-embers { display: none; }
+}
+
+/* ── ② 登入畫面 ───────────────────────────────────────────── */
+/* 首頁只留登入面板：外掛往舞台或 #main-menu 塞的入口一律藏起來（左上角「外掛開關」逃生門掛在 body 上，不受影響） */
+#creation-screen #login-art-stage {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    color: var(--ig-text);
+}
+#creation-screen #login-art-stage > :not(.lg-wrap) { display: none !important; }
+#main-menu.hidden { display: none !important; }
+/* 選擇角色／建立角色蓋上來時，底下的登入面板整個藏起來，只留背景場景（body class 由 js/10 syncViewStateClasses 同步） */
+body.load-select-open #login-art-stage, body.creation-open #login-art-stage { visibility: hidden; }
+#creation-screen #main-menu > :not(#btn-start-menu) { display: none !important; }
+
+.lg-wrap {
+    box-sizing: border-box;
+    width: min(100%, 390px);
+    margin: auto;
+    padding: max(20px, 3vh) 22px max(24px, 3vh);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(16px, 3vh, 28px);
+}
+
+/* 徽章＋logo */
+.login-deco { display: flex; flex-direction: column; align-items: center; pointer-events: none; user-select: none; }
+.lg-crest { width: clamp(96px, 15vh, 132px); height: auto; overflow: visible; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .9)); }
+.lg-crest .wing { fill: #1b1d24; stroke: url(#igGold); stroke-width: 1.6; stroke-linejoin: round; }
+.lg-crest .blade { fill: #c9ccd4; stroke: #2a2d33; stroke-width: 1; }
+.lg-crest .shield { fill: #101217; stroke: url(#igGold); stroke-width: 4; stroke-linejoin: round; }
+.lg-crest .shield-in { fill: #1c1f27; stroke: #6a4c1c; stroke-width: 1.2; }
+.lg-crest .gem { fill: url(#igRuby); stroke: #ffd98a; stroke-width: 1.2; animation: igGem 3.2s ease-in-out infinite; }
+@keyframes igGem { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+
+.login-logo { margin-top: 2px; display: flex; flex-direction: column; align-items: center; font-family: "Noto Serif TC", "Songti TC", "PMingLiU", "MingLiU", serif; font-weight: 900; line-height: 1; }
+.login-logo .ll-sub { font-size: 15px; letter-spacing: .4em; padding-left: .4em; margin-bottom: 6px; color: #e3cf9c; text-shadow: 0 0 4px #000, 0 2px 4px #000; }
+/* 本體＝深色描邊＋暗影那一層；::after 疊在上面畫金色漸層字（漸層裁成字形只能用 background-clip:text，它跟 text-shadow 不能放同一層） */
+.login-logo .ll-main { position: relative; font-size: clamp(54px, 9vh, 72px); letter-spacing: .12em; padding-left: .12em; color: #24170a; -webkit-text-stroke: 5px #1c1207; text-shadow: 0 0 12px rgba(0, 0, 0, .95), 0 4px 8px #000, 0 0 28px rgba(255, 190, 80, .4); }
+.login-logo .ll-main::after { content: attr(data-t); position: absolute; inset: 0; padding-left: .12em; -webkit-text-stroke: 0; text-shadow: none; color: transparent; background: var(--ig-gold-grad); -webkit-background-clip: text; background-clip: text; }
+
+/* 公告卷（測試指令） */
+.login-scroll-note {
+    padding: 14px 16px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ig-text-dim);
+}
+.login-scroll-note b {
+    margin-bottom: 4px;
+    font-family: "Noto Serif TC", "PMingLiU", serif;
+    font-size: 16px;
+    letter-spacing: .3em;
+    padding-left: .3em;
+    color: #f0cf7e;
+}
+.login-scroll-note code { font-family: inherit; font-size: 15px; font-weight: 700; color: #ffe2a0; }
+.login-scroll-note small { margin-top: 4px; font-size: 12.5px; color: #8d8370; }
+
+/* 登入面板 */
+.lg-panel { padding: 20px 18px 8px; display: flex; flex-direction: column; gap: 12px; }
+.lg-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 46px;
+    border: 1px solid #4b3c22;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #07080a, #101114);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 228, 160, .08);
+    cursor: text;
+}
+.lg-field:focus-within { border-color: var(--ig-gold); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .9), 0 0 0 1px rgba(226, 182, 92, .35), 0 0 10px rgba(226, 182, 92, .25); }
+.lg-field svg { flex: none; width: 18px; height: 18px; margin: 0 10px 0 12px; fill: var(--ig-gold-mid); }
+/* 字要 ≥16px，否則 iPhone 一點輸入框整頁放大 */
+.lg-field input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 10px 0 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #f2ead6;
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: .04em;
+}
+.lg-field input::placeholder { color: #7f7666; opacity: 1; }
+
+#creation-screen #main-menu { margin: 4px 0 0 !important; display: block; }
+#btn-start-menu { display: block; width: 100%; }
+
+.lg-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; }
+.login-remember { display: flex; align-items: center; gap: 8px; color: var(--ig-text-dim); font-size: 14px; letter-spacing: .06em; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.login-remember input { appearance: none; -webkit-appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border: 1px solid var(--ig-gold-line); border-radius: 2px; background: #08090b; display: grid; place-items: center; cursor: pointer; }
+.login-remember input::after { content: ""; width: 9px; height: 5px; border: solid #f0cf7e; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); opacity: 0; }
+.login-remember input:checked { border-color: var(--ig-gold); }
+.login-remember input:checked::after { opacity: 1; }
+.login-remember input:focus-visible { outline: 1px solid #f0cf7e; outline-offset: 2px; }
+/* 註冊帳號；.need＝還沒註冊，發光提示第一次玩的人點它（js/00z bindAccount） */
+.login-register {
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--ig-gold-line);
+    border-radius: 3px;
+    background: linear-gradient(180deg, #2c2e35, #15161a);
+    color: #f0cf7e;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: .12em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.login-register:active { filter: brightness(1.2); }
+.login-register:focus-visible { outline: 1px solid #f0cf7e; outline-offset: 2px; }
+.login-register.need { border-color: #f0cf7e; color: #ffe6a6; animation: igRegPulse 1.6s ease-in-out infinite; }
+@keyframes igRegPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(240, 207, 126, 0); } 50% { box-shadow: 0 0 12px 2px rgba(240, 207, 126, .7); } }
+.login-msg { min-height: 18px; margin-top: -4px; text-align: center; color: #f0cf7e; font-size: 14px; letter-spacing: .06em; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.login-msg.show { opacity: 1; }
+
+/* ── ② 選擇角色 ───────────────────────────────────────────── */
+#load-select-panel:not(.hidden) {
+    position: fixed;
+    z-index: 24;
+    inset: 0;
+    top: var(--orig-bar-h, 0px);
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: radial-gradient(ellipse 90% 60% at 50% 40%, rgba(5, 6, 10, .35), rgba(3, 3, 5, .78));
+    animation: igFadeIn .35s ease-out;
+}
+@keyframes igFadeIn { from { opacity: 0; } to { opacity: 1; } }
+#load-art-stage { min-height: 100%; display: flex; }
+#load-select-frame {
+    box-sizing: border-box;
+    width: min(100%, 440px);
+    margin: auto;
+    padding: max(14px, 2vh) 14px max(18px, 2.5vh);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2.4vh, 22px);
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    color: var(--ig-text);
+}
+.ig-topbar { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; }
+#load-back-button { position: absolute; left: 0; top: 50%; transform: translateY(-50%); z-index: 2; }
+#load-back-button:active { transform: translateY(calc(-50% + 1px)); }
+#load-select-title { font-size: 24px; }
+#load-select-title::before, #load-select-title::after { flex-basis: 34px; }
+
+#load-slot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0 3px; }
+/* 角色卡：鐵框直卡，底部一圈金色法陣光，立繪站在上面，最下面金字名牌 */
+.load-slot-card {
+    position: relative;
+    min-width: 0;
+    aspect-ratio: 3 / 5;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #4e3c1d;
+    border-radius: 3px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 80% 14% at 50% 84%, rgba(255, 180, 70, .28), transparent 75%),
+        radial-gradient(ellipse 90% 60% at 50% 30%, rgba(80, 90, 120, .18), transparent 75%),
+        linear-gradient(180deg, #1a1c23 0%, #0e0f13 70%, #090a0c 100%);
+    box-shadow: 0 0 0 1px #000, 0 0 0 2px #2a1f10, 0 0 0 3px #6a4f22, 0 6px 16px rgba(0, 0, 0, .7), inset 0 0 18px rgba(0, 0, 0, .8);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: box-shadow .18s, transform .18s;
+}
+/* 卡片上緣的金色拱形飾線 */
+.load-slot-card::before {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 6px;
+    height: 16%;
+    border: 1px solid rgba(226, 182, 92, .35);
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    pointer-events: none;
+}
+.load-slot-card:hover, .load-slot-card:focus-visible { outline: none; box-shadow: 0 0 0 1px #000, 0 0 0 2px #2a1f10, 0 0 0 3px #a8823c, 0 6px 16px rgba(0, 0, 0, .7), inset 0 0 18px rgba(0, 0, 0, .8); }
+.load-slot-card.filled.selected {
+    transform: translateY(-3px);
+    border-color: #b8893a;
+    box-shadow: 0 0 0 1px #000, 0 0 0 2px #4a3410, 0 0 0 3px #f0cf7e, 0 0 18px 3px rgba(240, 200, 110, .45), 0 8px 18px rgba(0, 0, 0, .7), inset 0 0 22px rgba(240, 190, 90, .18);
+}
+.load-slot-card img {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6%;
+    bottom: 13%;
+    width: 100%;
+    height: 81%;
+    object-fit: contain;
+    object-position: center bottom;
+    transform: scale(1.4);
+    transform-origin: center bottom;
+    filter: contrast(1.08) saturate(1.05);
+    mix-blend-mode: lighten;   /* 立繪幀是黑底：只留比卡片底亮的部分(角色本身) */
+}
+/* 名牌：卡片最下面一條暗底金線，名字金色、等級職業淡色 */
+.load-slot-label {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px 4px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(180deg, rgba(10, 9, 7, .2), rgba(10, 9, 7, .94) 35%);
+    border-top: 1px solid rgba(226, 182, 92, .55);
+    color: #cfc3a6;
+    font-size: 12px;
+    line-height: 1.3;
+    text-align: center;
+    text-shadow: 0 1px 2px #000;
+    pointer-events: none;
+}
+.load-slot-label strong { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #f0cf7e; font-size: 14px; }
+.load-slot-card.locked .load-slot-label { color: #9a9286; }
+.load-slot-card.locked .load-slot-label strong { color: #b8ad98; }
+/* 空卡：中間一個金框圓徽＋「建立角色」 */
+.load-slot-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #cdbb8e;
+    font-size: 14px;
+    letter-spacing: .15em;
+    padding-left: .15em;
+    text-shadow: 0 1px 3px #000;
+    pointer-events: none;
+}
+.load-slot-hint i {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--ig-gold-line);
+    background: radial-gradient(circle at 50% 40%, #2a2d35, #0c0d10 75%);
+    box-shadow: 0 0 0 1px #000, 0 0 0 3px #2a1f10, 0 0 0 4px #6a4f22, 0 0 14px rgba(226, 182, 92, .2);
+}
+.load-slot-hint i::before, .load-slot-hint i::after { content: ""; position: absolute; left: 50%; top: 50%; background: var(--ig-gold); border-radius: 1px; }
+.load-slot-hint i::before { width: 18px; height: 2px; margin: -1px 0 0 -9px; }
+.load-slot-hint i::after { width: 2px; height: 18px; margin: -9px 0 0 -1px; }
+.load-slot-card.empty:hover .load-slot-hint { color: #f0dca6; }
+
+/* 選取中角色的素質面板＋按鈕 */
+#load-info-panel { padding: 16px 14px 14px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.3; }
+#load-info-panel.hidden { display: none; }
+#load-info-head { display: flex; align-items: baseline; justify-content: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(156, 117, 53, .45); }
+#load-info-name { max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: "Noto Serif TC", "PMingLiU", serif; font-size: 19px; color: #f0cf7e; }
+#load-info-sub { color: #cfc3a6; }
+#load-info-vitals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+#load-info-vitals span { padding: 4px 0; border: 1px solid #3a2e19; border-radius: 2px; background: rgba(0, 0, 0, .35); color: var(--ig-text-dim); }
+#load-info-stats { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 5px; text-align: center; color: var(--ig-text-dim); }
+#load-info-vitals.hidden, #load-info-stats.hidden { display: none; }
+#load-info-panel b { color: #ffe2a0; font-weight: 700; font-variant-numeric: tabular-nums; }
+#load-info-actions { display: flex; gap: 10px; margin-top: 4px; }
+#load-info-actions button { flex: 1 1 0; }
+#load-info-actions button.hidden { display: none; }
+/* 進入遊戲＝金按鈕、刪除角色＝暗紅鐵按鈕（index.html 的按鈕沒帶共用 class，這裡直接套同一組樣子） */
+#load-btn-enter {
+    height: 48px; padding: 0; border: 1px solid #3a2608; border-radius: 3px; cursor: pointer; touch-action: manipulation;
+    background: linear-gradient(180deg, #fff0b8 0%, #f2cf78 22%, #cf9f45 48%, #a0732a 52%, #c4933f 78%, #e9c46e 100%);
+    box-shadow: 0 0 0 1px #f5d68c, 0 0 0 2px #000, inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -3px 6px rgba(90, 55, 10, .55), 0 4px 12px rgba(0, 0, 0, .7);
+    color: #2a1806; font-family: "Noto Serif TC", "PMingLiU", serif; font-size: 17px; font-weight: 900; letter-spacing: .3em; text-indent: .3em; text-shadow: 0 1px 0 rgba(255, 240, 200, .7);
+}
+#load-btn-delete {
+    height: 48px; padding: 0; border: 1px solid #7a2a22; border-radius: 3px; cursor: pointer; touch-action: manipulation;
+    background: linear-gradient(180deg, #3d1d1a 0%, #26110f 50%, #1a0b0a 100%);
+    box-shadow: 0 0 0 1px #000, inset 0 1px 0 rgba(255, 180, 160, .15), 0 4px 12px rgba(0, 0, 0, .7);
+    color: #f0a59b; font-family: inherit; font-size: 16px; font-weight: 700; letter-spacing: .25em; text-indent: .25em; text-shadow: 0 1px 2px #000;
+}
+#load-btn-enter:hover, #load-btn-delete:hover { filter: brightness(1.1); }
+#load-btn-enter:active, #load-btn-delete:active { transform: translateY(1px); }
+
+/* ── ② 建立角色 ───────────────────────────────────────────── */
+#creation-panel:not(.hidden) {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    top: var(--orig-bar-h, 0px);
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: radial-gradient(ellipse 90% 60% at 50% 35%, rgba(5, 6, 10, .3), rgba(3, 3, 5, .8));
+    animation: igFadeIn .3s ease-out;
+}
+/* 舞台＝一整張鐵框面板；子元素依序往下排，返回／建立角色兩顆並排在最下面 */
+#creation-stage {
+    --ig-hero: clamp(210px, 31vh, 290px);
+    position: relative;
+    box-sizing: border-box;
+    width: min(calc(100% - 28px), 412px);
+    margin: max(16px, 2.5vh) auto;
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-content: flex-start;
+    gap: 0 10px;
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    color: var(--ig-text);
+    /* 鐵框（同 .ig-frame） */
+    border: 1px solid #5e4720;
+    border-radius: 3px;
+    background:
+        radial-gradient(ellipse 70% 30% at 50% 26%, rgba(255, 170, 70, .12), transparent 70%),
+        linear-gradient(180deg, rgba(30, 32, 39, .95), rgba(12, 13, 16, .97) 55%, rgba(9, 9, 12, .98));
+    box-shadow: 0 0 0 1px #000, 0 0 0 3px #2a1f10, 0 0 0 4px var(--ig-gold-line), 0 0 0 5px #000, 0 12px 32px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 228, 160, .2), inset 0 0 26px rgba(0, 0, 0, .65);
+}
+#creation-stage > * { flex: 0 0 100%; }
+#creation-title { height: 40px; font-size: 22px; }
+
+/* 中間立繪：腳下一圈火光法陣 */
+#creation-avatar-stage { position: relative; height: var(--ig-hero); margin: 6px 0 4px; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+#creation-avatar-stage::before {
+    content: "";
+    position: absolute;
+    left: 30%;
+    right: 30%;
+    bottom: 0;
+    height: 18%;
+    border-radius: 50%;
+    border: 1px solid rgba(240, 200, 110, .45);
+    background: radial-gradient(ellipse closest-side, rgba(255, 170, 60, .55), rgba(200, 90, 20, .25) 50%, rgba(120, 40, 0, 0) 100%);
+    box-shadow: 0 0 18px rgba(255, 150, 50, .25);
+}
+#class-preview-img { position: relative; display: block; width: 44%; height: 100%; object-fit: contain; object-position: center bottom; mix-blend-mode: lighten; }
+
+/* 左右兩欄：職業(左 3、右 2)＋最下一列男/女，疊在立繪兩側 */
+#creation-class-list { position: absolute; left: 12px; right: 12px; top: 60px; height: var(--ig-hero); pointer-events: none; }
+.creation-tile {
+    position: absolute;
+    top: calc(var(--row) * 25% + 3px);
+    width: 28%;
+    height: calc(25% - 6px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 0;
+    border: 1px solid #3c2f18;
+    border-radius: 3px;
+    background: linear-gradient(180deg, rgba(40, 43, 51, .9), rgba(16, 17, 21, .92));
+    box-shadow: 0 0 0 1px #000, inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 0 10px rgba(0, 0, 0, .6);
+    color: #d9cdb0;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: .12em;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.creation-tile.tile-left { left: 0; }
+.creation-tile.tile-right { right: 0; }
+.creation-tile img { height: 24px; width: auto; max-width: 70%; object-fit: contain; mix-blend-mode: lighten; pointer-events: none; }
+#btn-class-base-royal img { filter: contrast(1.7) brightness(.8); }   /* 範本的王族是選中狀態，裁下來的皇冠帶著金色底光 → 壓掉淡光只留皇冠 */
+.creation-tile img.ico-recolor { filter: invert(1) sepia(1) saturate(1.6) hue-rotate(-8deg) brightness(.92); }   /* 黑暗妖精沒有範本圖示：白底銀色圖示反相後調成金色 */
+.creation-tile span { text-shadow: 0 1px 2px #000; }
+.creation-tile:hover { color: #fff1c8; border-color: #6a4f22; }
+.creation-tile.active {
+    color: #ffe9b0;
+    border-color: #f0cf7e;
+    background: linear-gradient(180deg, rgba(120, 88, 34, .75), rgba(44, 32, 14, .92));
+    box-shadow: 0 0 0 1px #000, 0 0 12px rgba(240, 200, 110, .45), inset 0 1px 0 rgba(255, 236, 180, .4);
+}
+.creation-tile.active img { filter: drop-shadow(0 0 5px rgba(255, 214, 120, .7)); }
+#btn-class-base-royal.active img { filter: contrast(1.7) brightness(.8) drop-shadow(0 0 5px rgba(255, 214, 120, .7)); }
+.creation-tile.active img.ico-recolor { filter: invert(1) sepia(1) saturate(1.6) hue-rotate(-8deg) brightness(.92) drop-shadow(0 0 5px rgba(255, 214, 120, .7)); }
+
+/* 名字 */
+#creation-name-row { height: 44px; margin-top: 8px; display: flex; align-items: center; gap: 12px; }
+#creation-name-row label { color: #f0cf7e; font-size: 16px; letter-spacing: .2em; white-space: nowrap; }
+#creation-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0 10px;
+    border: 1px solid #4b3c22;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #07080a, #101114);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, .9);
+    color: #f2ead6;
+    font: inherit;
+    font-size: 16px;   /* ≥16px：iPhone 點輸入框不整頁放大 */
+    text-align: center;
+    outline: none;
+}
+#creation-name::placeholder { color: #7d7668; }
+#creation-name:focus { border-color: var(--ig-gold); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .9), 0 0 10px rgba(226, 182, 92, .25); }
+#creation-name.invalid { border-color: rgba(214, 92, 80, .9); }
+/* 「建立角色」按不下去的原因 */
+#creation-hint { min-height: 22px; display: flex; align-items: center; justify-content: center; color: #b9aa83; font-size: 13px; text-align: center; pointer-events: none; }
+#creation-hint.warn { color: #ef8f84; }
+/* 數值旁的「+N」：這一項自己加了幾點 */
+.creation-stat-plus { margin-left: .35em; color: #8fd18b; font-size: .68em; font-weight: 700; vertical-align: .15em; }
+
+/* 能力配點：6 列 */
+#stat-allocation { display: flex; flex-direction: column; border: 1px solid #3a2e19; border-radius: 2px; background: rgba(0, 0, 0, .3); }
+.creation-stat-row { height: 36px; display: grid; grid-template-columns: 26% 34px 1fr 34px; align-items: center; gap: 6px; padding: 0 8px 0 0; border-bottom: 1px solid rgba(156, 117, 53, .2); }
+.creation-stat-row:last-child { border-bottom: 0; }
+.creation-stat-label { padding-left: 12px; color: #d9cdb0; font-size: 15px; letter-spacing: .15em; }
+.creation-stat-value { color: #ffe2a0; font-size: 17px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.creation-stat-btn {
+    position: relative;
+    width: 30px;
+    height: 26px;
+    justify-self: center;
+    padding: 0;
+    border: 1px solid var(--ig-gold-line);
+    border-radius: 3px;
+    background: linear-gradient(180deg, #3a3d46, #17181c);
+    box-shadow: 0 0 0 1px #000, inset 0 1px 0 rgba(255, 255, 255, .12);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.creation-stat-btn::before, .creation-stat-btn.plus::after { content: ""; position: absolute; left: 50%; top: 50%; background: #f0cf7e; border-radius: 1px; }
+.creation-stat-btn::before { width: 12px; height: 2px; margin: -1px 0 0 -6px; }
+.creation-stat-btn.plus::after { width: 2px; height: 12px; margin: -6px 0 0 -1px; }
+.creation-stat-btn.plus { border-color: #5f8a4a; background: linear-gradient(180deg, #2f4a2a, #142010); }
+.creation-stat-btn.plus::before, .creation-stat-btn.plus::after { background: #b6f0a0; }
+.creation-stat-btn:hover { filter: brightness(1.2); }
+.creation-stat-btn:active { filter: brightness(.9); transform: translateY(1px); }
+
+/* 剩餘點數：兩側細線 */
+#creation-pts-row { height: 34px; display: flex; align-items: center; justify-content: center; gap: 10px; color: #d9cdb0; font-size: 15px; letter-spacing: .12em; white-space: nowrap; }
+#creation-pts-row::before, #creation-pts-row::after { content: ""; flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(226, 182, 92, .6)); }
+#creation-pts-row::after { background: linear-gradient(270deg, transparent, rgba(226, 182, 92, .6)); }
+#creation-pts { color: #ffe2a0; font-size: 18px; font-weight: 700; }
+
+/* 返回／建立角色 */
+#creation-stage > #creation-back-button { flex: 0 0 calc(38% - 5px); height: 50px; margin-top: 6px; }
+#creation-stage > #btn-start.creation-start-button { flex: 0 0 calc(62% - 5px); height: 50px; margin-top: 6px; font-size: 18px; letter-spacing: .3em; text-indent: .3em; }
+
+/* ── ③ 遊戲主畫面（afk-lmui 天堂M介面）：只換顏色、外框與質感 ──────────────
+   位置、尺寸一律不動（afk-lmui 會量 HUD 高度排版，改尺寸會把地圖和聊天框擠歪）。
+   afk-lmui／afk-npclist／js/00z 的樣式是執行時才插進 <head> 的，排在這支後面 → 這裡的選擇器都多掛 html body 墊高特異度；
+   對方帶 !important 的，這裡也帶 !important 並再多一層 id。 */
+
+/* 左上：頭像金框加厚一圈、數值改金色字 */
+html body #lmui-face .pic {
+    border-color: #f0cf7e;
+    background: radial-gradient(circle at 50% 35%, #2c2f37, #0b0c0f 80%);
+    box-shadow: inset 0 0 0 1px #000, inset 0 0 8px rgba(0, 0, 0, .85), 0 0 0 1px #000, 0 0 0 3px #3a2a10, 0 0 0 4px #b8893a, 0 0 0 5px #000, 0 3px 8px #000;
+}
+html body #lmui-face #lmui-align { border-color: #b8893a; background: linear-gradient(180deg, #2a2d35, #0e0f12); }
+html body #lmui-stats { background: linear-gradient(90deg, rgba(18, 19, 24, .9), rgba(18, 19, 24, .65) 70%, rgba(18, 19, 24, 0)); }
+html body #lmui-stats::before, html body #lmui-stats::after { background: linear-gradient(90deg, #f0cf7e, rgba(226, 182, 92, .5) 70%, rgba(226, 182, 92, 0)); }
+html body #lmui-stats .k { color: #b5a98d; }
+html body #lmui-stats b { color: #ffe2a0; }
+html body #lmui-gold b { color: #ffd45e; }
+html body #lmui-name { color: #fff3d0; }
+html body #lmui-mapname b { color: #f0cf7e; }
+
+/* 右側功能鈕：方框改成金邊圓章 */
+html body #my-mail-btn .my-fn-ico {
+    border: 2px solid #e2b65c;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 38%, #3a3d46, #121317 72%);
+    box-shadow: 0 0 0 1px #000, 0 0 0 3px rgba(42, 31, 16, .9), 0 0 10px rgba(240, 200, 110, .35), inset 0 1px 0 rgba(255, 240, 200, .35), inset 0 -3px 6px rgba(0, 0, 0, .6);
+}
+
+/* 快捷列：鍛鐵方格＋金色內緣，數量白字黑邊 */
+html body .lmui-slot {
+    border: 1px solid #7a6440;
+    border-radius: 4px;
+    background: radial-gradient(circle at 50% 35%, #2e3139, #0c0d10 80%);
+    box-shadow: 0 0 0 1px #000, inset 0 0 0 1px rgba(255, 230, 170, .14), inset 0 0 10px rgba(0, 0, 0, .85), 0 2px 4px rgba(0, 0, 0, .7);
+}
+html body .lmui-slot .fk { color: #f0cf7e; border-color: #9c7535; background: rgba(8, 8, 10, .85); }
+html body .lmui-slot .n { color: #fff; text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; }
+html body #lmui-hotmode { border-color: #9c7535; background: linear-gradient(180deg, #3a3d46, #15161a); color: #f0cf7e; }
+
+/* 聊天輸入列：鐵底金邊，「發送」改成金按鈕 */
+html body #lmui-ch { border-color: #6a5430; background: linear-gradient(180deg, #2a2d35, #121317); color: #f0dca6; }
+html body #lmui-say { border-color: #4b3c22; background: rgba(6, 7, 9, .82); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .8); }
+html body #lmui-say:focus { border-color: #b8893a; }
+html body #lmui-send {
+    border: 1px solid #3a2608;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #fff0b8 0%, #e9c46e 30%, #b8893a 55%, #d9b25e 100%);
+    box-shadow: 0 0 0 1px rgba(245, 214, 140, .6), inset 0 1px 0 rgba(255, 255, 255, .6);
+    color: #2a1806;
+    font-weight: 700;
+}
+html body #lmui-tabs button { border-color: #3c3220; background: linear-gradient(180deg, #2c2f37, #131418); color: #cdbf9c; }
+html body #lmui-tabs button.on { border-color: #e2b65c; background: linear-gradient(180deg, #7a5a26, #3a2a12); color: #fff3d0; }
+
+/* 底部工具列：鍛鐵底＋上緣金線；選中那格鎏金 */
+html body.lmui #m-nav {
+    background: linear-gradient(180deg, #2a2d35 0%, #17191e 45%, #0b0c0f 100%) !important;
+    border-top: 1px solid #b8893a !important;
+    box-shadow: 0 -1px 0 #000, 0 -4px 10px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 228, 160, .2) !important;
+}
+html body .lmui-tool { border-color: #2c2f37; background: linear-gradient(180deg, rgba(58, 61, 70, .5), rgba(20, 21, 26, .5)); }
+html body .lmui-tool span { color: #d9cdb0; }
+html body .lmui-tool.on {
+    border-color: #f5d68c;
+    background: linear-gradient(180deg, #fff0b8 0%, #f2cf78 25%, #cf9f45 50%, #a0732a 54%, #d9b25e 100%);
+    box-shadow: 0 0 0 1px #000, inset 0 1px 0 rgba(255, 255, 255, .6), 0 0 8px rgba(240, 200, 110, .4);
+}
+html body .lmui-tool.on span { color: #2a1806; }
+
+/* 村莊 NPC 清單：鐵牌金邊，NPC 名字金色 */
+html body.lmui-town #town-view #afk-npclist { background: linear-gradient(180deg, rgba(20, 21, 26, .97), rgba(9, 10, 12, .98)) !important; }
+html body.lmui-town #town-view #afk-npclist .afk-npcl-row {
+    border: 1px solid #6a5430 !important;
+    border-radius: 3px !important;
+    background: linear-gradient(180deg, rgba(44, 47, 55, .92), rgba(18, 19, 23, .95)) !important;
+    box-shadow: 0 0 0 1px #000, inset 0 1px 0 rgba(255, 228, 160, .14), inset 0 0 10px rgba(0, 0, 0, .55), 0 2px 4px rgba(0, 0, 0, .6) !important;
+}
+html body.lmui-town #town-view #afk-npclist .afk-npcl-row:active { background: linear-gradient(180deg, rgba(90, 68, 30, .92), rgba(40, 30, 14, .95)) !important; }
+html body.lmui-town #town-view #afk-npclist .afk-npcl-name { color: #f0cf7e !important; }
+
+/* ── ④ 遊戲主畫面的擺放位置（照參考圖）──────────────────────────
+   左上：頭像＋名字／防禦／金幣，下面接 HP／MP 兩條；狀態圖示排在血魔條下方（像參考圖左邊的 Buff 區）
+   右上：地圖名＋功能鈕（金邊圓章），下面是小地圖（afk-townmap 原本就在右上）
+   右下：AUTO 大圓章浮在快捷列右上方，「掛機紀錄」從它左邊彈出；快捷列、聊天輸入列、工具列維持在最下面
+   元素都還是 afk-lmui 建的那幾個（#lmui-bars、#lmui-auto…），只是改用 position:fixed 搬位置；
+   #lmui-vit 那一排本身不動（afk-lmui 拿它的位置判斷彈窗有沒有蓋到 HUD）。
+   視窗（背包等）上緣在頭像列下方 92px（afk-lmui 的 --lmui-pop-top），血魔條要收在那條線以上。 */
+
+/* HP／MP：頭像右邊、數值框下方，兩條上下疊 */
+html body #lmui-bars {
+    position: fixed;
+    left: 57px;
+    top: calc(var(--orig-bar-h, 0px) + 62px);
+    z-index: 6;
+    width: min(52vw, 210px);
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    pointer-events: none;
+}
+html body #lmui-bars::before { display: none; }
+html body #lmui-bars > .lmui-bar {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: 13px;
+    transform: none;
+    border-radius: 1px;
+    background: #0a0505;
+    box-shadow: 0 0 0 1px #000, 0 0 0 2px #6a5430, inset 0 1px 3px #000;
+}
+html body #lmui-bars > .lmui-bar span { font-size: 11px; letter-spacing: .3px; }
+
+/* AUTO：右下、快捷列右上方，放大成主按鈕 */
+html body #lmui-auto {
+    position: fixed;
+    left: auto;
+    right: 12px;
+    top: calc(var(--lmui-mtop) - 76px);
+    transform: none;
+    width: 60px;
+    height: 60px;
+    z-index: 7;
+    pointer-events: auto;
+}
+html body #lmui-autopop { position: fixed; left: auto; right: 86px; top: calc(var(--lmui-mtop) - 46px); bottom: auto; pointer-events: none; }
+html body #lmui-autopop button { left: auto; right: 0; }
+html body #lmui-autopop.on button { pointer-events: auto; }
+
+/* 右上：功能鈕 → 地圖名 */
+html body #lmui-vit > #my-mail-btn { position: fixed; right: 8px; top: calc(var(--orig-bar-h, 0px) + 6px); bottom: auto; margin: 0; z-index: 7; }
+html body #lmui-mapname {
+    position: fixed;
+    left: auto;
+    right: 62px;
+    bottom: auto;
+    top: calc(var(--orig-bar-h, 0px) + 10px);
+    margin: 0;
+    max-width: calc(100vw - 240px);
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    text-align: right;
+}
+html body #lmui-mapname b { max-width: 100%; }
+
+/* 狀態圖示：左邊、血魔條下方 */
+html body.lmui-battle #battle-view #status-icon-bar {
+    top: 96px !important;
+    left: 6px !important;
+    right: auto !important;
+    max-width: 58% !important;
+    flex-flow: row wrap !important;
+    justify-content: flex-start !important;
+}
+/* 功能選單跟著功能鈕搬到右上：從按鈕正下方往下彈 */
+html body #lmui-hud #my-fn-menu { position: fixed; right: 8px; top: calc(var(--orig-bar-h, 0px) + 56px); bottom: auto; margin: 0; z-index: 8; transform-origin: 100% 0; }
+
+/* ── ⑤ 底部工具列改成圖示圓章（不放文字）、經驗條搬到畫面最上方 ──────────
+   圖示是這裡自己畫的金色向量圖（data URI 掛在按鈕的 ::before），afk-lmui 原本的線條圖示與文字藏起來；
+   文字只是視覺上藏掉，按鈕的 aria-label／title 照舊（長按或讀屏還知道是哪顆）。 */
+html body .lmui-tool {
+    position: relative;
+    height: 50px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+html body .lmui-tool::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background-color: #121317;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 26px 26px;
+    box-shadow: 0 0 0 1px #000, 0 0 0 2px #5e4720, 0 0 0 3px #000, inset 0 0 0 1px rgba(255, 228, 160, .15), inset 0 -6px 10px rgba(0, 0, 0, .7), inset 0 6px 10px rgba(255, 255, 255, .05);
+    filter: grayscale(.55) brightness(.78);
+}
+html body .lmui-tool svg, html body .lmui-tool span { display: none; }
+html body .lmui-tool:active::before { filter: none; transform: scale(.94); }
+html body .lmui-tool.on { background: none; border: 0; box-shadow: none; }
+html body .lmui-tool.on::before {
+    filter: none;
+    background-color: #2a1d0a;
+    box-shadow: 0 0 0 1px #000, 0 0 0 2px #f0cf7e, 0 0 0 3px #3a2608, 0 0 14px 2px rgba(240, 200, 110, .55), inset 0 0 12px rgba(255, 190, 80, .45), inset 0 1px 0 rgba(255, 240, 200, .5);
+}
+/* 選中那顆底下一顆小金菱形 */
+html body .lmui-tool.on::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    transform: rotate(45deg);
+    background: #f0cf7e;
+    box-shadow: 0 0 6px rgba(240, 200, 110, .8);
+}
+html body.lmui #m-nav {
+    background: radial-gradient(ellipse 60% 120% at 50% 100%, rgba(120, 80, 30, .25), transparent 70%), linear-gradient(180deg, #1c1e24 0%, #0d0e11 100%) !important;
+}
+html body #lmui-nav { padding: 4px 4px 6px; gap: 0; }
+
+/* 經驗條：畫面最上方一整條（afk-lmui 把它放在工具列裡，這裡用 fixed 釘到頂端） */
+html body #lmui-nav #lmui-exp {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--orig-bar-h, 0px);
+    height: 14px;
+    margin: 0;
+    z-index: 2;
+}
+html body #lmui-exp::before { clip-path: none; background: linear-gradient(180deg, #6a4f22, #2a1f10); }
+html body #lmui-exp::after { inset: 0 0 1px; clip-path: none; background: linear-gradient(180deg, #08090b, #15161a); }
+html body #lmui-exp i { left: 0; top: 0; bottom: 1px; max-width: 100%; background: linear-gradient(180deg, #ffe7a0, #d9a648 45%, #8c6224); }
+html body #lmui-exp span { font-size: 10.5px; }
+
+/* 頂端多了經驗條 → 左上頭像列、右上地圖名與功能鈕、血魔條、狀態圖示一起往下讓 14px；視窗上緣也跟著往下 */
+html body #lmui-tl { top: 18px; }
+html body #lmui-bars { top: calc(var(--orig-bar-h, 0px) + 76px); }
+html body #lmui-vit > #my-mail-btn { top: calc(var(--orig-bar-h, 0px) + 20px); }
+html body #lmui-mapname { top: calc(var(--orig-bar-h, 0px) + 24px); }
+html body #lmui-hud #my-fn-menu { top: calc(var(--orig-bar-h, 0px) + 70px); }
+html body.lmui-battle #battle-view #status-icon-bar { top: 110px !important; }
+html:root { --lmui-pop-top: calc(var(--lmui-bar) + 108px); }
+html body .lmui-tool[data-tool="battle"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4cc'/%3E%3Cstop offset='.45' stop-color='%23ebc46e'/%3E%3Cstop offset='1' stop-color='%2393672a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)' stroke='%231a1206' stroke-width='.9' stroke-linejoin='round'%3E%3Cpolygon points='3,3 6,3.6 15.2,12.8 12.8,15.2 3.6,6'/%3E%3Cpolygon points='11,15.8 15.8,11 17.4,12.6 12.6,17.4'/%3E%3Cpolygon points='14.6,16.2 16.2,14.6 19.4,17.8 17.8,19.4'/%3E%3Ccircle cx='20' cy='20' r='1.7'/%3E%3Cg transform='matrix(-1 0 0 1 24 0)'%3E%3Cpolygon points='3,3 6,3.6 15.2,12.8 12.8,15.2 3.6,6'/%3E%3Cpolygon points='11,15.8 15.8,11 17.4,12.6 12.6,17.4'/%3E%3Cpolygon points='14.6,16.2 16.2,14.6 19.4,17.8 17.8,19.4'/%3E%3Ccircle cx='20' cy='20' r='1.7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+html body .lmui-tool[data-tool="chat"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4cc'/%3E%3Cstop offset='.45' stop-color='%23ebc46e'/%3E%3Cstop offset='1' stop-color='%2393672a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' stroke='%231a1206' stroke-width='.9' stroke-linejoin='round' d='M4 4.5h16a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-8.5L6 21v-4H4a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z'/%3E%3Cg fill='%232a1a06'%3E%3Ccircle cx='7.5' cy='10.8' r='1.4'/%3E%3Ccircle cx='12' cy='10.8' r='1.4'/%3E%3Ccircle cx='16.5' cy='10.8' r='1.4'/%3E%3C/g%3E%3C/svg%3E"); }
+html body .lmui-tool[data-tool="stats"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4cc'/%3E%3Cstop offset='.45' stop-color='%23ebc46e'/%3E%3Cstop offset='1' stop-color='%2393672a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' stroke='%231a1206' stroke-width='.9' stroke-linejoin='round' d='M12 2.3c-4.7 0-8 3.5-8 8.3v7.2l3.2 3.4H10v-7H7.4v-3.1h9.2v3.1H14v7h2.8l3.2-3.4v-7.2c0-4.8-3.3-8.3-8-8.3z'/%3E%3Cpath fill='%232a1a06' d='M11.2 3.5h1.6v5.3h-1.6z'/%3E%3C/svg%3E"); }
+html body .lmui-tool[data-tool="skill"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4cc'/%3E%3Cstop offset='.45' stop-color='%23ebc46e'/%3E%3Cstop offset='1' stop-color='%2393672a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' stroke='%231a1206' stroke-width='.9' stroke-linejoin='round' d='M2.5 4.8c3.2-1.2 6.4-1 9.5 1 3.1-2 6.3-2.2 9.5-1v14.8c-3.2-1.1-6.4-.9-9.5 1.1-3.1-2-6.3-2.2-9.5-1.1z'/%3E%3Cpath stroke='%232a1a06' stroke-width='1.2' d='M12 5.8v14.6'/%3E%3Cpath fill='url(%23g)' stroke='%231a1206' stroke-width='.9' stroke-linejoin='round' d='M18 .8l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z' transform='translate(-1 0)'/%3E%3C/svg%3E"); }
+html body .lmui-tool[data-tool="items"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4cc'/%3E%3Cstop offset='.45' stop-color='%23ebc46e'/%3E%3Cstop offset='1' stop-color='%2393672a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' stroke='%231a1206' stroke-width='.9' stroke-linejoin='round' d='M8.4 2.8h7.2l-1.7 3.6h-3.8z'/%3E%3Cpath fill='url(%23g)' stroke='%231a1206' stroke-width='.9' stroke-linejoin='round' d='M10 7.1C5.5 8.7 3.9 12.8 4.4 16.4 4.9 19.7 7.7 21.2 12 21.2s7.1-1.5 7.6-4.8c.5-3.6-1.1-7.7-5.6-9.3z'/%3E%3Cpath fill='%232a1a06' d='M9.4 6.6h5.2v1.5H9.4z'/%3E%3Cpath fill='%232a1a06' d='M10.6 12.5h2.8l1 4.2h-4.8z' opacity='.55'/%3E%3C/svg%3E"); }
+html body .lmui-tool[data-tool="automation"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4cc'/%3E%3Cstop offset='.45' stop-color='%23ebc46e'/%3E%3Cstop offset='1' stop-color='%2393672a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' stroke='%231a1206' stroke-width='.9' stroke-linejoin='round' fill-rule='evenodd' d='M19.26,9.75 L22.15,10.26 L22.15,13.74 L19.26,14.25 L18.72,15.55 L20.41,17.95 L17.95,20.41 L15.55,18.72 L14.25,19.26 L13.74,22.15 L10.26,22.15 L9.75,19.26 L8.45,18.72 L6.05,20.41 L3.59,17.95 L5.28,15.55 L4.74,14.25 L1.85,13.74 L1.85,10.26 L4.74,9.75 L5.28,8.45 L3.59,6.05 L6.05,3.59 L8.45,5.28 L9.75,4.74 L10.26,1.85 L13.74,1.85 L14.25,4.74 L15.55,5.28 L17.95,3.59 L20.41,6.05 L18.72,8.45Z M15.2 12a3.2 3.2 0 1 0-6.4 0a3.2 3.2 0 1 0 6.4 0Z'/%3E%3C/svg%3E"); }
+
+/* ── ⑥ 精簡左上與底部（2026-12-11 玩家圈掉的）：拿掉頭像、防禦／魔防、金幣、右上功能鈕、聊天輸入列 ──
+   左上只留名字＋血魔條；金幣改在背包視窗標題列左邊顯示（#lmui-wgold，afk-lmui syncWinHead 建、tick 更新）。
+   聊天輸入列藏起來後，快捷列下面那排空出來 → 精簡版面的下方堆疊少一排（--lmui-stack 94→58、兩排快捷列 134→98）。 */
+html body #lmui-face, html body #lmui-stats .row:nth-child(2), html body #lmui-gold { display: none !important; }
+html body #lmui-vit > #my-mail-btn, html body #lmui-hud #my-fn-menu { display: none !important; }
+html body #lmui-input { display: none !important; }
+html body #lmui-stats { padding: 2px 22px 3px 9px; margin-left: 0; }
+html body #lmui-bars { left: 8px; top: calc(var(--orig-bar-h, 0px) + 46px); }
+html body #lmui-mapname { right: 10px; }
+html body.lmui-battle #battle-view #status-icon-bar { top: 84px !important; }
+html body.lmui-compact { --lmui-stack: 58px; --lmui-mtop: calc(100dvh - var(--m-nav-h, 0px) - 58px - var(--lmui-btns)); }
+html body.lmui-compact.lmui-hot2 { --lmui-stack: 98px; --lmui-mtop: calc(100dvh - var(--m-nav-h, 0px) - 98px - var(--lmui-btns)); }
+#lmui-wgold { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); display: none; align-items: center; gap: 4px; font-size: 14px; color: #ffd45e; font-weight: 700; text-shadow: 0 1px 2px #000; }
+#lmui-wgold i { font-style: normal; font-variant-numeric: tabular-nums; }
+html body.lmui-bag #lmui-wgold { display: flex; }
+/* AUTO 旁邊彈出的「掛機紀錄」也拿掉（玩家要求） */
+html body #lmui-autopop { display: none !important; }

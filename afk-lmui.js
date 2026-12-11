@@ -1841,7 +1841,7 @@
     var h = $('lmui-whead');
     if (!h && title) {
       h = document.createElement('div'); h.id = 'lmui-whead';
-      h.innerHTML = '<b></b><button type="button" aria-label="關閉">✕</button>';
+      h.innerHTML = '<span id="lmui-wgold" aria-label="金幣">💰<i></i></span><b></b><button type="button" aria-label="關閉">✕</button>';   // 金幣只在背包標題列顯示（css/ui-theme.css；頭像列不再放金幣）
       h.querySelector('button').addEventListener('click', function (e) { e.stopPropagation(); closeTool(); });
       document.body.appendChild(h);
       ['lmui-wframe', 'lmui-wborder'].forEach(function (id) { var f = document.createElement('div'); f.id = id; f.setAttribute('aria-hidden', 'true'); document.body.appendChild(f); });
@@ -2034,6 +2034,7 @@
     setTxt(el.ac, txt('st-ac') || '--');
     setTxt(el.mr, txt('st-mr') || '--');
     setTxt(el.gold.querySelector('b'), txt('st-gold') || '--');
+    var wg = $('lmui-wgold'); if (wg) setTxt(wg.querySelector('i'), txt('st-gold') || '--');
     setTxt(el.hp.querySelector('span'), '體力 ' + txt('txt-hp'));   // 站長：百分比拿掉，只留數字；HP/MP 改中文
     setTxt(el.mp.querySelector('span'), '魔力 ' + txt('txt-mp'));
     // 經驗條：「等級 N」＋經驗百分比（小數 4 位，同天堂M）；百分比直接用核心同一條公式算（js/08：exp ÷ getExpReq(lv)）
