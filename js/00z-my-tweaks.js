@@ -463,6 +463,7 @@
   }
   // ===== 登錄動畫：劍從信紙後面直接劈開 → 轉暗進選角色（版面與座標見 css/style.css「登錄動畫」）=====
   //   點畫面可略過；系統開「減少動態效果」、瀏覽器沒有 Web Animations、圖還沒載好 → 不播，直接進。
+  //   ⚠ 2026-12 鐵框鎏金改版後登入畫面已沒有 .login-slash 那組圖層 → slashReady() 一律 false，按登錄直接進選角色（這段先留著，之後要做新的進場動畫再換）。
   var _slashing = false;
   function slashFx() { var st = document.getElementById('login-art-stage'); return st ? st.querySelector('.login-slash') : null; }
   function slashReady() {

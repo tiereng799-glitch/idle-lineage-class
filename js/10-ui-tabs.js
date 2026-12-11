@@ -2781,6 +2781,7 @@ function setAllyAutoBuff(slot, sid, on) {
         ['item-modal', 'item-modal-open', el => !el.classList.contains('hidden')],
         ['town-interaction-container', 'town-int-open', el => !el.classList.contains('hidden')],
         ['load-select-panel', 'load-select-open', el => !el.classList.contains('hidden')],
+        ['creation-panel', 'creation-open', el => !el.classList.contains('hidden')],   // css/ui-theme.css：建立角色時藏起底下的登入面板
     ];
     function apply() {
         for (const [id, cls, on] of MAP) {

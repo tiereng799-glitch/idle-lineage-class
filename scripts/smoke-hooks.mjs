@@ -334,7 +334,8 @@ const pluginPanelProblems = await game.evaluate(() => {
   const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
   if (!(r.width > 0 && r.height > 0)) bad.push('「開始遊戲」沒有尺寸');
   else if (!(hit === start || start.contains(hit))) bad.push(`「開始遊戲」被「${(hit && (hit.id || hit.tagName)) || '未知元素'}」蓋住,點不到`);
-  const allowed = (el) => el === start || el.id === 'login-bg-image' || el.id === 'main-menu' || el.id === 'login-art-stage' || el.classList.contains('login-field-hint') || !!el.closest('.login-scroll-note') || !!el.closest('.login-deco') || !!el.closest('.login-remember') || !!el.closest('.login-register') || !!el.closest('.login-msg') || !!el.closest('.login-slash');   // 卷軸上的公告字、logo 與劍光（都不吃點擊）、記住帳號勾選框、註冊帳號鈕與提示、登錄動畫（平常隱藏）
+  // 登入版面本身(css/ui-theme.css)：直欄外框、登入面板與裡面那一列、帳密欄(含圖示)、公告卷、徽章與 logo、記住帳號、註冊帳號、提示字
+  const allowed = (el) => el === start || el.id === 'main-menu' || el.id === 'login-art-stage' || el.classList.contains('lg-wrap') || el.classList.contains('lg-panel') || el.classList.contains('lg-row') || !!el.closest('.lg-field') || !!el.closest('.login-scroll-note') || !!el.closest('.login-deco') || !!el.closest('.login-remember') || !!el.closest('.login-register') || !!el.closest('.login-msg');
   const stray = [...document.querySelectorAll('#login-art-stage *')]
     .filter((el) => !allowed(el) && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
   if (stray.length) bad.push('首頁舞台上多出看得到的元素:' + stray.slice(0, 5).map((el) => el.id || el.className || el.tagName).join('、'));
@@ -395,7 +396,7 @@ if (toggleOffProblems.length) {
 if (pluginPanelProblems.length) {
   console.error('冒煙測試失敗:首頁不是「只剩開始遊戲」:');
   for (const p of pluginPanelProblems) console.error('  ' + p);
-  console.error('  判準:首頁藏外掛入口的規則在 css/style.css 登入首頁那段(#login-art-stage / #main-menu 的 :not 選擇器)。');
+  console.error('  判準:首頁藏外掛入口的規則在 css/ui-theme.css 登入畫面那段(#login-art-stage / #main-menu 的 :not 選擇器)。');
   die();
 }
 
