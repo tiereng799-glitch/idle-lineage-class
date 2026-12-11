@@ -16,7 +16,7 @@
 
     <link rel="stylesheet" href="css/style.css?v=3fbdcdaf3a.8.6-npc-private-chat">
     <link rel="stylesheet" href="css/floating-ui.css?v=f9232e9e67.5.100-audit-tail">
-    <link rel="stylesheet" href="css/ui-theme.css?v=b22bd1e4cb">
+    <link rel="stylesheet" href="css/ui-theme.css?v=6f3c2004d7">
     <link rel="stylesheet" href="css/tailwind-built.css?v=c0926cfba4"><!-- 🔧 預編譯 Tailwind（取代執行期 JIT tailwind.js）：只含實際用到的 class，省 407KB runtime + 移除持續掃描 DOM 的成本。置於 style.css 之後以保留原 cascade（utility 平手時勝過自訂 class，與舊 JIT 注入順序一致） -->
 </head>
 <body class="h-screen w-screen overflow-hidden">
@@ -30,7 +30,7 @@
            (CSS 另有 60 秒自動消失的保底)。data-scripts / data-script-kb 是本頁 <script src> 的數量與總大小，由 scripts/stamp-code-versions.mjs 自動對齊。
            無痕模式／第一次開沒有快取，光下載程式就要十幾秒；以前這段進度條停在 0% 不動，看起來像卡死。
            主要照「已下載的位元組」算(檔案大小差很多，00-data 一支就 640KB，只數檔數會一卡好幾秒)；瀏覽器不給大小時退回數檔數。 -->
-      <div id="boot-loader" aria-live="polite" data-scripts="110" data-script-kb="6540">
+      <div id="boot-loader" aria-live="polite" data-scripts="110" data-script-kb="6541">
         <div class="boot-box"><div class="boot-label">載入中 <span class="boot-pct">0%</span></div><div class="boot-bar"><div class="boot-bar-fill"></div></div></div>
       </div>
       <script>
@@ -711,7 +711,7 @@
     <!-- 手機戰鬥框下方的主動技能列：排在 afk-battlebuffs 之後 → 插入時看得到 #m-battle-buffs，才排得到它上面（那支關掉就直接接戰鬥框） -->
     <script src="afk-skillbar.js?v=496ea95617"></script>
     <!-- afk-lmui：天堂M風格介面（afk-mobile 子選項）——戰鬥滿版＋浮動 HUD／技能列／聊天框、導覽列圖示化；排在 afk-skillbar 之後 -->
-    <script src="afk-lmui.js?v=5f1ae2c244"></script>
+    <script src="afk-lmui.js?v=5dc003cf22"></script>
     <script src="afk-toast.js?v=630211acf0"></script>
     <!-- 點視窗外空白處＝關閉最上面那個視窗（走視窗自己的關閉路徑） -->
     <script src="afk-tapclose.js?v=ee4a380580"></script>
