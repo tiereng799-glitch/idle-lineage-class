@@ -393,7 +393,12 @@
       /* 背包上方的搜尋列（afk-itemsearch）與快速廢品/快速強化工具列、整理鈕、上下捲動鈕：玩家要求拿掉（整理＝再點一次「全部」） */
       'html body.lmui-bag #afk-isearch{display:none !important;}',
       'html body.lmui-bag-grid #tab-content-panel{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr)) !important;grid-auto-rows:auto !important;gap:6px !important;align-content:start !important;padding:6px !important;height:auto !important;overflow:visible !important;}',
-      'html body.lmui-bag-grid #tab-content-panel>:not(#tab-items):not(#tab-weapons):not(#tab-armors):not(#lmui-bagfill){display:none !important;}',
+      'html body.lmui-bag-grid #tab-content-panel>:not(#tab-items):not(#tab-weapons):not(#tab-armors):not(#lmui-bagfill):not(#lmui-baggold){display:none !important;}',
+      /* 金幣＝背包第一格（只是顯示，金幣本身照舊存在 player.gold，不是背包道具）；「全部」「道具」分類才出現 */
+      '#lmui-baggold{display:none;}',
+      'html body.lmui-bag-grid.lmui-cat-all #tab-content-panel>#lmui-baggold,html body.lmui-bag-grid.lmui-cat-item #tab-content-panel>#lmui-baggold{order:0;position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid #b8893a;border-radius:4px;background:radial-gradient(circle at 50% 40%,#3a2e18,#14110d 75%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.8),0 0 6px rgba(240,200,110,.25),0 1px 2px #000;overflow:hidden;}',
+      '#lmui-baggold img{width:70%;height:70%;object-fit:contain;}',
+      '#lmui-baggold .n{position:absolute;right:3px;bottom:1px;max-width:calc(100% - 4px);overflow:hidden;font-size:11px;font-weight:700;color:#ffe2a0;text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;white-space:nowrap;}',
       'html body.lmui-bag-grid #tab-content-panel :is(#tab-items,#tab-weapons,#tab-armors,#lmui-bagfill),html body.lmui-bag-grid #tab-content-panel .classic-inventory-shell,html body.lmui-bag-grid #tab-content-panel .classic-inventory-viewport{display:contents !important;}',
       'html body.lmui-cat-weapon #tab-content-panel #tab-items,html body.lmui-cat-weapon #tab-content-panel #tab-armors,html body.lmui-cat-armor #tab-content-panel #tab-items,html body.lmui-cat-armor #tab-content-panel #tab-weapons,html body.lmui-cat-item #tab-content-panel #tab-weapons,html body.lmui-cat-item #tab-content-panel #tab-armors{display:none !important;}',
       'html body.lmui-bag-grid #tab-content-panel :is(.classic-list-toolbar,.classic-inventory-scroll,.classic-sort-wrap,.classic-grid-empty){display:none !important;}',
@@ -1772,7 +1777,14 @@
     var panel = $('tab-content-panel'); if (!panel) return;
     var box = $('lmui-bagfill');
     if (!box) { box = document.createElement('div'); box.id = 'lmui-bagfill'; box.setAttribute('aria-hidden', 'true'); panel.appendChild(box); }
-    var n = 0;
+    var gold = $('lmui-baggold');
+    if (!gold) {
+      gold = document.createElement('div'); gold.id = 'lmui-baggold'; gold.title = '金幣';
+      gold.innerHTML = '<img src="assets/icons/items/金幣.png" alt="金幣" draggable="false"><span class="n"></span>';
+      panel.insertBefore(gold, panel.firstChild);
+      setTxt(gold.querySelector('.n'), txt('st-gold') || '0');
+    }
+    var n = (bagCat === 'all' || bagCat === 'item') ? 1 : 0;   // 金幣那格也佔一格
     (CAT_TABS[bagCat] || []).forEach(function (id) { n += document.querySelectorAll('#' + id + ' .classic-inventory-viewport>.list-item').length; });
     var want = Math.max(EMPTY_MIN, Math.ceil(n / BAG_COLS) * BAG_COLS) - n;
     var have = box.children.length;
@@ -1841,7 +1853,7 @@
     var h = $('lmui-whead');
     if (!h && title) {
       h = document.createElement('div'); h.id = 'lmui-whead';
-      h.innerHTML = '<span id="lmui-wgold" aria-label="金幣">💰<i></i></span><b></b><button type="button" aria-label="關閉">✕</button>';   // 金幣只在背包標題列顯示（css/ui-theme.css；頭像列不再放金幣）
+      h.innerHTML = '<b></b><button type="button" aria-label="關閉">✕</button>';
       h.querySelector('button').addEventListener('click', function (e) { e.stopPropagation(); closeTool(); });
       document.body.appendChild(h);
       ['lmui-wframe', 'lmui-wborder'].forEach(function (id) { var f = document.createElement('div'); f.id = id; f.setAttribute('aria-hidden', 'true'); document.body.appendChild(f); });
@@ -2034,7 +2046,7 @@
     setTxt(el.ac, txt('st-ac') || '--');
     setTxt(el.mr, txt('st-mr') || '--');
     setTxt(el.gold.querySelector('b'), txt('st-gold') || '--');
-    var wg = $('lmui-wgold'); if (wg) setTxt(wg.querySelector('i'), txt('st-gold') || '--');
+    var bg = $('lmui-baggold'); if (bg) setTxt(bg.querySelector('.n'), txt('st-gold') || '0');
     setTxt(el.hp.querySelector('span'), '體力 ' + txt('txt-hp'));   // 站長：百分比拿掉，只留數字；HP/MP 改中文
     setTxt(el.mp.querySelector('span'), '魔力 ' + txt('txt-mp'));
     // 經驗條：「等級 N」＋經驗百分比（小數 4 位，同天堂M）；百分比直接用核心同一條公式算（js/08：exp ÷ getExpReq(lv)）
