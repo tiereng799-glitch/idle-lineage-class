@@ -748,3 +748,85 @@ html body.lmui-town #town-view #afk-npclist .afk-npcl-row {
 }
 html body.lmui-town #town-view #afk-npclist .afk-npcl-row:active { background: linear-gradient(180deg, rgba(90, 68, 30, .92), rgba(40, 30, 14, .95)) !important; }
 html body.lmui-town #town-view #afk-npclist .afk-npcl-name { color: #f0cf7e !important; }
+
+/* ── ④ 遊戲主畫面的擺放位置（照參考圖）──────────────────────────
+   左上：頭像＋名字／防禦／金幣，下面接 HP／MP 兩條；狀態圖示排在血魔條下方（像參考圖左邊的 Buff 區）
+   右上：地圖名＋功能鈕（金邊圓章），下面是小地圖（afk-townmap 原本就在右上）
+   右下：AUTO 大圓章浮在快捷列右上方，「掛機紀錄」從它左邊彈出；快捷列、聊天輸入列、工具列維持在最下面
+   元素都還是 afk-lmui 建的那幾個（#lmui-bars、#lmui-auto…），只是改用 position:fixed 搬位置；
+   #lmui-vit 那一排本身不動（afk-lmui 拿它的位置判斷彈窗有沒有蓋到 HUD）。
+   視窗（背包等）上緣在頭像列下方 92px（afk-lmui 的 --lmui-pop-top），血魔條要收在那條線以上。 */
+
+/* HP／MP：頭像右邊、數值框下方，兩條上下疊 */
+html body #lmui-bars {
+    position: fixed;
+    left: 57px;
+    top: calc(var(--orig-bar-h, 0px) + 62px);
+    z-index: 6;
+    width: min(52vw, 210px);
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    pointer-events: none;
+}
+html body #lmui-bars::before { display: none; }
+html body #lmui-bars > .lmui-bar {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: 13px;
+    transform: none;
+    border-radius: 1px;
+    background: #0a0505;
+    box-shadow: 0 0 0 1px #000, 0 0 0 2px #6a5430, inset 0 1px 3px #000;
+}
+html body #lmui-bars > .lmui-bar span { font-size: 11px; letter-spacing: .3px; }
+
+/* AUTO：右下、快捷列右上方，放大成主按鈕 */
+html body #lmui-auto {
+    position: fixed;
+    left: auto;
+    right: 12px;
+    top: calc(var(--lmui-mtop) - 76px);
+    transform: none;
+    width: 60px;
+    height: 60px;
+    z-index: 7;
+    pointer-events: auto;
+}
+html body #lmui-autopop { position: fixed; left: auto; right: 86px; top: calc(var(--lmui-mtop) - 46px); bottom: auto; pointer-events: none; }
+html body #lmui-autopop button { left: auto; right: 0; }
+html body #lmui-autopop.on button { pointer-events: auto; }
+
+/* 右上：功能鈕 → 地圖名 */
+html body #lmui-vit > #my-mail-btn { position: fixed; right: 8px; top: calc(var(--orig-bar-h, 0px) + 6px); bottom: auto; margin: 0; z-index: 7; }
+html body #lmui-mapname {
+    position: fixed;
+    left: auto;
+    right: 62px;
+    bottom: auto;
+    top: calc(var(--orig-bar-h, 0px) + 10px);
+    margin: 0;
+    max-width: calc(100vw - 240px);
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    text-align: right;
+}
+html body #lmui-mapname b { max-width: 100%; }
+
+/* 狀態圖示：左邊、血魔條下方 */
+html body.lmui-battle #battle-view #status-icon-bar {
+    top: 96px !important;
+    left: 6px !important;
+    right: auto !important;
+    max-width: 58% !important;
+    flex-flow: row wrap !important;
+    justify-content: flex-start !important;
+}
+/* 功能選單跟著功能鈕搬到右上：從按鈕正下方往下彈 */
+html body #lmui-hud #my-fn-menu { position: fixed; right: 8px; top: calc(var(--orig-bar-h, 0px) + 56px); bottom: auto; margin: 0; z-index: 8; transform-origin: 100% 0; }
